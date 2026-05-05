@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roblox-bot"
+version = "0.1.0"
+description = "3-Tier hierarchical async LLM-piloted Roblox bot"
+requires-python = ">=3.11"
+dependencies = [
+    # Tier 1 — Reactive (CV pipeline)
+    "mss>=9.0",
+    "ultralytics>=8.3",
+    "opencv-python>=4.10",
+    "pytesseract>=0.3",
+    "pyautogui>=0.9",
+    "numpy>=2.0",
+    "Pillow>=11.0",
+    # Tier 2 — Tactical
+    "anthropic>=0.40",
+    "ollama>=0.4",
+    # Tier 3 — Strategic
+    "openai>=1.60",
+    "chromadb>=0.6",
+    # Infrastructure
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+    "httpx>=0.27",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "python-dotenv>=1.0",
+    "structlog>=24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.9",
+    "mypy>=1.13",
+]
+
+[project.scripts]
+roblox-bot = "bot.main:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bot*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["bot/tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
